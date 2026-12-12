@@ -32,6 +32,6 @@ open-meteo api для получения прогноза погоды и пои
 
 png-картинки взяла с https://ru.pinterest.com/, элементы погоды сгенерировала с помощью нейросетей, в качестве favicon используется sun.png из проекта.
 
-В папке присутствует видео-демонстрация работы приложения с озвучкой. Также ссылка - https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-globalnav-goto
+В папке присутствует видео-демонстрация работы приложения с озвучкой. Также ссылка - https://drive.google.com/file/d/1s61YhCHitQu9O42LR8TAdgC9_hS6rbaV/view?usp=sharing
 
 Освещение цифр сделано через text-shadow, а пнг элементы через filter: drop-shadow(). Плавные переходы при наведении выполнены с использованием transition.
