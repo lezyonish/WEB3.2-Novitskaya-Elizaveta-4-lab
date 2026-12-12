@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Ballet&display=swap");
 * {
     margin: 0;
     padding: 0;
@@ -74,10 +75,15 @@ button {
 }
 
 .header__logo {
-    font-size: 26px;
-    font-weight: 600;
+    font-family: "Ballet", cursive;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1.2;
     letter-spacing: 0.5px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    color: #fffaf5;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.22),
+        0 2px 12px rgba(0, 0, 0, 0.28);
 }
 
 .refresh-button {
@@ -88,11 +94,14 @@ button {
     background: rgba(255, 255, 255, 0.16);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    transition: background 0.25s ease;
+    transition: background 0.25s ease, box-shadow 0.3s ease;
 }
 
 .refresh-button:hover {
     background: rgba(255, 255, 255, 0.26);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(180, 215, 255, 0.2);
 }
 
 .dashboard {
@@ -106,12 +115,15 @@ button {
 .weather-card,
 .forecast,
 .cities {
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 25px;
     background: rgba(240, 244, 248, 0.18);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.12),
+        0 0 35px rgba(180, 215, 255, 0.12),
+        0 12px 35px rgba(0, 0, 0, 0.18);
 }
 
 .weather-card {
@@ -172,7 +184,10 @@ button {
     width: 125px;
     height: 125px;
     object-fit: contain;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+    filter:
+        drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))
+        drop-shadow(0 0 18px rgba(200, 225, 255, 0.55))
+        drop-shadow(0 0 30px rgba(180, 215, 255, 0.3));
 }
 
 .current-weather__description {
@@ -207,7 +222,11 @@ button {
 .weather-details__value {
     font-size: 19px;
     font-weight: 500;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    color: #ffffff;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.65),
+        0 0 25px rgba(255, 255, 255, 0.35),
+        0 0 50px rgba(200, 225, 255, 0.2);
 }
 
 .side-column {
@@ -242,6 +261,8 @@ button {
     padding: 10px 13px;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
 }
 
 .forecast-day__name {
@@ -253,11 +274,20 @@ button {
     width: 42px;
     height: 42px;
     object-fit: contain;
+    filter:
+        drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))
+        drop-shadow(0 0 18px rgba(200, 225, 255, 0.55))
+        drop-shadow(0 0 30px rgba(180, 215, 255, 0.3));
 }
 
 .forecast-day__temperature {
     font-size: 19px;
     font-weight: 500;
+    color: #ffffff;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.65),
+        0 0 25px rgba(255, 255, 255, 0.35),
+        0 0 50px rgba(200, 225, 255, 0.2);
 }
 
 .cities {
@@ -283,11 +313,14 @@ button {
     border-radius: 22px;
     color: #ffffff;
     background: rgba(255, 255, 255, 0.14);
-    transition: background 0.25s ease;
+    transition: background 0.25s ease, box-shadow 0.3s ease;
 }
 
 .add-city-button:hover {
     background: rgba(255, 255, 255, 0.26);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(180, 215, 255, 0.2);
 }
 
 .cities__list {
@@ -302,23 +335,25 @@ button {
     border-radius: 22px;
     color: #ffffff;
     background: rgba(255, 255, 255, 0.12);
-    transition: background 0.25s ease;
+    transition: background 0.25s ease, box-shadow 0.3s ease;
 }
 
 .city-button:hover,
 .city-button--active {
     background: rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(180, 215, 255, 0.2);
 }
 
 .city-form {
-    position: relative;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 9px;
     margin-top: 15px;
 }
 
 .city-form__input {
-    flex: 1;
     min-width: 0;
     padding: 11px 13px;
     border: 1px solid rgba(255, 255, 255, 0.32);
@@ -347,12 +382,9 @@ button {
 }
 
 .city-form__suggestions {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    z-index: 5;
-    width: calc(100% - 90px);
-    overflow: hidden;
+    grid-column: 1 / -1;
+    max-height: 190px;
+    overflow-y: auto;
     border-radius: 12px;
     list-style: none;
     color: #34404a;
@@ -370,11 +402,14 @@ button {
 }
 
 .city-form__error {
-    position: absolute;
-    top: calc(100% + 7px);
-    left: 0;
+    grid-column: 1 / -1;
     color: #ffffff;
     font-size: 13px;
+}
+
+.city-form__suggestions:empty,
+.city-form__error:empty {
+    display: none;
 }
 
 .app-status {
@@ -386,14 +421,34 @@ button {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+.app-status[data-state="error"] {
+    color: #ffd2d2;
+}
+
 .weather-card__cat {
     display: block;
     width: 230px;
     max-width: 100%;
     height: 175px;
     margin-top: auto;
+    margin-bottom: 45px;
     object-fit: contain;
     filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.25));
+    transition: opacity 0.4s ease;
+}
+
+.weather-card__cat--fading {
+    opacity: 0;
+}
+
+.background__video[data-path*="SUN"] {
+    transform: scaleX(-1) scale(1.05);
+}
+
+@media (min-width: 761px) {
+    .weather-card {
+        padding-top: 90px;
+    }
 }
 
 @media (max-width: 760px) {
@@ -401,6 +456,10 @@ button {
         width: calc(100% - 30px);
         padding: 22px 0;
         justify-content: flex-start;
+    }
+
+    .header__logo {
+        font-size: 42px;
     }
 
     .dashboard {
@@ -416,6 +475,7 @@ button {
     .weather-card__cat {
         width: 200px;
         height: 155px;
+        margin-bottom: 15px;
     }
 
     .side-column {
@@ -435,8 +495,7 @@ button {
     }
 
     .header__logo {
-        font-size: 19px;
-        letter-spacing: 0.5px;
+        font-size: 34px;
     }
 
     .refresh-button,
@@ -453,6 +512,7 @@ button {
     .weather-card__cat {
         width: 170px;
         height: 135px;
+        margin-bottom: 10px;
     }
 
     .current-weather__icon {
@@ -493,95 +553,27 @@ button {
     }
 
     .city-form {
-        flex-wrap: wrap;
+        grid-template-columns: 1fr;
     }
 
-    .city-form__input {
-        flex-basis: 100%;
-    }
-
+    .city-form__input,
     .city-form__submit {
         width: 100%;
     }
 
+    .city-form__input {
+        order: 1;
+    }
+
     .city-form__suggestions {
-        width: 100%;
-        top: 48px;
-    }
-}
-
-.background__video[data-path*="SUN"] {
-    transform: scaleX(-1) scale(1.05);
-}
-
-.weather-details__value,
-.forecast-day__temperature {
-    color: #ffffff;
-    text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.65),
-        0 0 25px rgba(255, 255, 255, 0.35),
-        0 0 50px rgba(200, 225, 255, 0.2);
-}
-
-.weather-card,
-.forecast,
-.cities {
-    box-shadow:
-        0 0 15px rgba(255, 255, 255, 0.12),
-        0 0 35px rgba(180, 215, 255, 0.12),
-        0 12px 35px rgba(0, 0, 0, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.forecast-day {
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-
-.refresh-button:hover,
-.add-city-button:hover,
-.city-button:hover {
-    box-shadow:
-        0 0 12px rgba(255, 255, 255, 0.3),
-        0 0 25px rgba(180, 215, 255, 0.2);
-}
-
-.refresh-button,
-.add-city-button,
-.city-button {
-    transition: background 0.25s ease, box-shadow 0.3s ease;
-}
-
-.current-weather__icon,
-.forecast-day__icon {
-    filter:
-        drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))
-        drop-shadow(0 0 18px rgba(200, 225, 255, 0.55))
-        drop-shadow(0 0 30px rgba(180, 215, 255, 0.3));
-}
-
-
-@media (min-width: 761px) {
-    .weather-card {
-        padding-top: 90px;
+        order: 2;
     }
 
-    .weather-card__cat {
-        bottom: 43px;
+    .city-form__error {
+        order: 3;
     }
-}
 
-@media (min-width: 761px) {
-    .weather-card__cat {
-        margin-bottom: 45px;
+    .city-form__submit {
+        order: 4;
     }
-}
-
-.weather-card__cat {
-    transition: opacity 0.4s ease;
-}
-
-.weather-card__cat--fading {
-    opacity: 0;
 }
