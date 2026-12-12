@@ -72,9 +72,9 @@ button {
 }
 
 .header__logo {
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
-    letter-spacing: 4px;
+    letter-spacing: 0.5px;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -413,8 +413,8 @@ button {
     }
 
     .header__logo {
-        font-size: 13px;
-        letter-spacing: 3px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
     }
 
     .refresh-button,
