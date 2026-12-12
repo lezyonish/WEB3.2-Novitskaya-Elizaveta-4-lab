@@ -37,8 +37,9 @@ function saveData() {
     }));
 }
 
-function showStatus(message) {
+function showStatus(message, state) {
     statusElement.textContent = message;
+    statusElement.dataset.state = state;
 }
 
 function renderCities() {
@@ -83,16 +84,25 @@ function setActivePlace(place) {
     loadPlace(place);
 }
 
-async function loadPlace(place) {
-    const currentRequest = ++requestNumber;
-
-    showStatus("Загрузка погоды...");
-    conditionElement.textContent = "Загрузка погоды...";
-
+function clearWeather() {
     temperatureElement.textContent = "--";
     feelsLikeElement.textContent = "--°";
     windElement.textContent = "-- м/с";
     humidityElement.textContent = "--%";
+    weatherIcon.hidden = true;
+
+    document.querySelectorAll(".forecast-day").forEach(day => {
+        day.querySelector("[data-forecast-temperature]").textContent = "--°";
+        day.querySelector("[data-forecast-icon]").hidden = true;
+    });
+}
+
+async function loadPlace(place) {
+    const currentRequest = ++requestNumber;
+
+    showStatus("Загрузка погоды...", "loading");
+    conditionElement.textContent = "Загрузка погоды...";
+    clearWeather();
 
     try {
         const data = await getWeather(
@@ -105,7 +115,7 @@ async function loadPlace(place) {
         }
 
         showWeather(data);
-        showStatus("Погода обновлена");
+        showStatus("Погода обновлена", "success");
 
     } catch (error) {
         if (currentRequest !== requestNumber) {
@@ -113,7 +123,8 @@ async function loadPlace(place) {
         }
 
         conditionElement.textContent = "Нет данных о погоде";
-        showStatus("Не удалось загрузить погоду. Попробуйте обновить.");
+        weatherCat.hidden = true;
+        showStatus("Не удалось загрузить погоду. Попробуйте обновить.", "error");
     }
 }
 
@@ -123,12 +134,16 @@ function changeCat(temperature, weather) {
 
     if (weather === weatherTypes.rain || weather === weatherTypes.thunderstorm) {
         path = "assets/images/cat4.png";
+        description = "Котик в дождевике";
     } else if (temperature <= 2) {
         path = "assets/images/cat1.png";
+        description = "Котик в зимней шапке и шарфе";
     } else if (temperature >= 17) {
         path = "assets/images/cat2.png";
+        description = "Котик в солнечных очках на лежаке";
     } else {
         path = "assets/images/cat3.png";
+        description = "Котик в куртке";
     }
 
     clearTimeout(catChangeTimer);
@@ -169,6 +184,7 @@ function showWeather(data) {
 
     weatherIcon.src = weather.icon;
     weatherIcon.alt = weather.description;
+    weatherIcon.hidden = false;
 
     changeBackground(weather.video);
 
@@ -187,6 +203,7 @@ function showWeather(data) {
 
         icon.src = dayWeather.icon;
         icon.alt = dayWeather.description;
+        icon.hidden = false;
 
         temperature.textContent = `${max}° / ${min}°`;
     });
@@ -247,7 +264,7 @@ function showFirstLocationForm() {
     cityNameElement.textContent = "Выберите город";
     locationLabelElement.textContent = "МЕСТОПОЛОЖЕНИЕ";
 
-    showStatus("Не удалось определить местоположение. Введите город.");
+    showStatus("Не удалось определить местоположение. Введите город.", "error");
     cityInput.focus();
 }
 
@@ -279,6 +296,8 @@ function requestLocation() {
 }
 
 function clearCityForm() {
+    clearTimeout(searchTimer);
+    searchNumber++;
     cityInput.value = "";
     cityError.textContent = "";
     suggestionsList.replaceChildren();
@@ -291,11 +310,14 @@ addCityButton.addEventListener("click", () => {
     if (!cityForm.hidden) {
         firstLocationMode = !mainLocation;
         cityInput.focus();
+    } else {
+        clearCityForm();
     }
 });
 
 cityInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
+    const currentSearch = ++searchNumber;
 
     selectedCity = null;
     cityError.textContent = "";
@@ -307,7 +329,7 @@ cityInput.addEventListener("input", () => {
         return;
     }
 
-    const currentSearch = ++searchNumber;
+    cityError.textContent = "Поиск городов...";
 
     searchTimer = setTimeout(async () => {
         try {
@@ -316,6 +338,8 @@ cityInput.addEventListener("input", () => {
             if (currentSearch !== searchNumber) {
                 return;
             }
+
+            cityError.textContent = "";
 
             if (results.length === 0) {
                 cityError.textContent = "Город не найден";
@@ -334,6 +358,9 @@ cityInput.addEventListener("input", () => {
                 item.textContent = cityLabel;
 
                 item.addEventListener("click", () => {
+                    clearTimeout(searchTimer);
+                    searchNumber++;
+
                     selectedCity = {
                         id: String(city.id),
                         name: city.name,
