@@ -6,6 +6,7 @@ const conditionElement = document.querySelector("[data-condition]");
 const feelsLikeElement = document.querySelector("[data-feels-like]");
 const windElement = document.querySelector("[data-wind]");
 const humidityElement = document.querySelector("[data-humidity]");
+const weatherCat = document.querySelector("[data-weather-cat]");
 
 const cityList = document.querySelector("[data-city-list]");
 const cityForm = document.querySelector("[data-city-form]");
@@ -26,6 +27,7 @@ let searchTimer = null;
 let searchNumber = 0;
 let requestNumber = 0;
 let videoNumber = 0;
+let catChangeTimer = null;
 
 function saveData() {
     localStorage.setItem("weatherAppData", JSON.stringify({
@@ -115,9 +117,48 @@ async function loadPlace(place) {
     }
 }
 
+function changeCat(temperature, weather) {
+    let path;
+    let description;
+
+    if (weather === weatherTypes.rain || weather === weatherTypes.thunderstorm) {
+        path = "assets/images/cat4.png";
+    } else if (temperature <= 2) {
+        path = "assets/images/cat1.png";
+    } else if (temperature >= 17) {
+        path = "assets/images/cat2.png";
+    } else {
+        path = "assets/images/cat3.png";
+    }
+
+    clearTimeout(catChangeTimer);
+
+    if (weatherCat.hidden) {
+        weatherCat.src = path;
+        weatherCat.alt = description;
+        weatherCat.hidden = false;
+        return;
+    }
+
+    if (weatherCat.getAttribute("src") === path) {
+        weatherCat.classList.remove("weather-card__cat--fading");
+        return;
+    }
+
+    weatherCat.classList.add("weather-card__cat--fading");
+
+    catChangeTimer = setTimeout(() => {
+        weatherCat.src = path;
+        weatherCat.alt = description;
+        weatherCat.classList.remove("weather-card__cat--fading");
+    }, 400);
+}
+
 function showWeather(data) {
     const current = data.current;
     const weather = getWeatherInfo(current.weather_code);
+
+    changeCat(current.temperature_2m, weather);
 
     temperatureElement.textContent = Math.round(current.temperature_2m);
     feelsLikeElement.textContent = Math.round(current.apparent_temperature) + "°";

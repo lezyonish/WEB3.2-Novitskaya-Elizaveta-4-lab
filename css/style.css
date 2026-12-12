@@ -117,9 +117,9 @@ button {
 .weather-card {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding: 38px 28px;
+    padding: 40px 28px 18px;
     text-align: center;
 }
 
@@ -188,6 +188,7 @@ button {
     width: 100%;
     max-width: 470px;
     padding-top: 23px;
+    margin-bottom: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -385,6 +386,16 @@ button {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+.weather-card__cat {
+    display: block;
+    width: 230px;
+    max-width: 100%;
+    height: 175px;
+    margin-top: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.25));
+}
+
 @media (max-width: 760px) {
     .app {
         width: calc(100% - 30px);
@@ -399,7 +410,12 @@ button {
 
     .weather-card {
         min-height: 430px;
-        padding: 30px 20px;
+        padding: 30px 20px 20px;
+    }
+
+    .weather-card__cat {
+        width: 200px;
+        height: 155px;
     }
 
     .side-column {
@@ -431,7 +447,12 @@ button {
 
     .weather-card {
         min-height: 390px;
-        padding: 25px 14px;
+        padding: 25px 14px 15px;
+    }
+
+    .weather-card__cat {
+        width: 170px;
+        height: 135px;
     }
 
     .current-weather__icon {
@@ -538,4 +559,29 @@ button {
         drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))
         drop-shadow(0 0 18px rgba(200, 225, 255, 0.55))
         drop-shadow(0 0 30px rgba(180, 215, 255, 0.3));
+}
+
+
+@media (min-width: 761px) {
+    .weather-card {
+        padding-top: 90px;
+    }
+
+    .weather-card__cat {
+        bottom: 43px;
+    }
+}
+
+@media (min-width: 761px) {
+    .weather-card__cat {
+        margin-bottom: 45px;
+    }
+}
+
+.weather-card__cat {
+    transition: opacity 0.4s ease;
+}
+
+.weather-card__cat--fading {
+    opacity: 0;
 }

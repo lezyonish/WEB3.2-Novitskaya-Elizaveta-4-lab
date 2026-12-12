@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -13,43 +14,34 @@
     <script src="js/app.js" defer></script>
 </head>
 <body>
-
     <div class="background">
         <video class="background__video background__video--active"
                autoplay muted loop playsinline></video>
-
         <video class="background__video"
                autoplay muted loop playsinline></video>
-
         <div class="background__overlay"></div>
     </div>
 
     <main class="app">
-
         <header class="header">
             <p class="header__logo">WeatherForecast</p>
-
             <button class="refresh-button" type="button" data-refresh>
                 ↻ Обновить
             </button>
         </header>
 
         <div class="dashboard">
-
             <section class="weather-card">
-
                 <div class="weather-card__location">
                     <p class="weather-card__label" data-location-label>
                         Текущее местоположение
                     </p>
-
                     <h1 class="weather-card__city" data-city-name>
                         Загрузка...
                     </h1>
                 </div>
 
                 <div class="current-weather">
-
                     <div class="current-weather__temperature">
                         <span data-temperature>--</span><span>°</span>
                     </div>
@@ -64,11 +56,9 @@
                     <p class="current-weather__description" data-condition>
                         Загрузка погоды...
                     </p>
-
                 </div>
 
                 <div class="weather-details">
-
                     <div class="weather-details__item">
                         <span class="weather-details__label">Ощущается как</span>
                         <span class="weather-details__value" data-feels-like>--°</span>
@@ -83,19 +73,22 @@
                         <span class="weather-details__label">Влажность</span>
                         <span class="weather-details__value" data-humidity>--%</span>
                     </div>
-
                 </div>
 
+                <img
+                    class="weather-card__cat"
+                    data-weather-cat
+                    src="assets/images/cat1.png"
+                    alt="Котик"
+                    hidden
+                >
             </section>
 
             <div class="side-column">
-
                 <section class="forecast">
-
                     <h2 class="forecast__title">Прогноз на 3 дня</h2>
 
                     <div class="forecast__list">
-
                         <article class="forecast-day" data-forecast-day="0">
                             <p class="forecast-day__name">Сегодня</p>
                             <img class="forecast-day__icon"
@@ -125,16 +118,12 @@
                             <p class="forecast-day__temperature"
                                data-forecast-temperature>--°</p>
                         </article>
-
                     </div>
-
                 </section>
 
                 <section class="cities">
-
                     <div class="cities__header">
                         <h2 class="cities__title">Мои города</h2>
-
                         <button class="add-city-button"
                                 type="button"
                                 data-toggle-city-form>
@@ -145,7 +134,6 @@
                     <div class="cities__list" data-city-list></div>
 
                     <form class="city-form" data-city-form hidden>
-
                         <input
                             class="city-form__input"
                             type="text"
@@ -162,18 +150,12 @@
                             data-city-suggestions></ul>
 
                         <p class="city-form__error" data-city-error></p>
-
                     </form>
-
                 </section>
-
             </div>
-
         </div>
 
         <p class="app-status" data-app-status aria-live="polite"></p>
-
     </main>
-
 </body>
 </html>
