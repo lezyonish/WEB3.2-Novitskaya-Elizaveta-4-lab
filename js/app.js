@@ -42,12 +42,18 @@ function showStatus(message) {
 function renderCities() {
     cityList.replaceChildren();
 
-    cities.forEach(city => {
+    const allPlaces = mainLocation
+        ? [mainLocation, ...cities]
+        : cities;
+
+    allPlaces.forEach(city => {
         const button = document.createElement("button");
 
         button.type = "button";
         button.classList.add("city-button");
-        button.textContent = city.name;
+        button.textContent = city.isCurrent
+            ? "Текущее местоположение"
+            : city.name;
 
         if (activePlace && String(activePlace.id) === String(city.id)) {
             button.classList.add("city-button--active");
