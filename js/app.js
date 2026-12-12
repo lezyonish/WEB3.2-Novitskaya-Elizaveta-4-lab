@@ -101,8 +101,6 @@ async function loadPlace(place) {
     const currentRequest = ++requestNumber;
 
     showStatus("Загрузка погоды...", "loading");
-    conditionElement.textContent = "Загрузка погоды...";
-    clearWeather();
 
     try {
         const data = await getWeather(
@@ -122,6 +120,7 @@ async function loadPlace(place) {
             return;
         }
 
+        clearWeather();
         conditionElement.textContent = "Нет данных о погоде";
         weatherCat.hidden = true;
         showStatus("Не удалось загрузить погоду. Попробуйте обновить.", "error");

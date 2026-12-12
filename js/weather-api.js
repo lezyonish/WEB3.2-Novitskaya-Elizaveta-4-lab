@@ -1,4 +1,3 @@
-
 async function getWeather(latitude, longitude) {
     const params = new URLSearchParams({
         latitude: latitude,
