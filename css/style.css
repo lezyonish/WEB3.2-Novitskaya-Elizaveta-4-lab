@@ -39,6 +39,8 @@ button {
     height: 100%;
     object-fit: cover;
     opacity: 0;
+    filter: blur(3px) brightness(0.68);
+    transform: scale(1.05);
     transition: opacity 1.8s ease-in-out;
 }
 
@@ -49,7 +51,7 @@ button {
 .background__overlay {
     position: absolute;
     inset: 0;
-    background: rgba(15, 23, 32, 0.25);
+    background: rgba(10, 18, 28, 0.32);
 }
 
 .app {
@@ -75,22 +77,22 @@ button {
     font-size: 18px;
     font-weight: 600;
     letter-spacing: 0.5px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
 .refresh-button {
     padding: 10px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 30px;
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.17);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     transition: background 0.25s ease;
 }
 
 .refresh-button:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.26);
 }
 
 .dashboard {
@@ -104,12 +106,12 @@ button {
 .weather-card,
 .forecast,
 .cities {
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 25px;
-    background: rgba(238, 242, 246, 0.24);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+    background: rgba(240, 244, 248, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.18);
 }
 
 .weather-card {
@@ -128,13 +130,13 @@ button {
 .weather-card__label {
     margin-bottom: 7px;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .weather-card__city {
     font-size: clamp(26px, 3vw, 38px);
     font-weight: 400;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
 }
 
 .current-weather {
@@ -149,7 +151,7 @@ button {
     display: flex;
     align-items: flex-start;
     font-weight: 300;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
 }
 
 .current-weather__temperature span:first-child {
@@ -166,13 +168,13 @@ button {
     width: 125px;
     height: 125px;
     object-fit: contain;
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.15));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
 }
 
 .current-weather__description {
     font-size: 22px;
     font-weight: 400;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .weather-details {
@@ -182,7 +184,7 @@ button {
     width: 100%;
     max-width: 470px;
     padding-top: 23px;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .weather-details__item {
@@ -194,13 +196,13 @@ button {
 
 .weather-details__label {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.76);
 }
 
 .weather-details__value {
     font-size: 19px;
     font-weight: 500;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 .side-column {
@@ -234,12 +236,12 @@ button {
     gap: 12px;
     padding: 10px 13px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.12);
 }
 
 .forecast-day__name {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.86);
 }
 
 .forecast-day__icon {
@@ -272,15 +274,15 @@ button {
 
 .add-city-button {
     padding: 8px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 22px;
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.14);
     transition: background 0.25s ease;
 }
 
 .add-city-button:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.26);
 }
 
 .cities__list {
@@ -291,16 +293,16 @@ button {
 
 .city-button {
     padding: 9px 15px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 22px;
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.13);
+    background: rgba(255, 255, 255, 0.12);
     transition: background 0.25s ease;
 }
 
 .city-button:hover,
 .city-button--active {
-    background: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.3);
 }
 
 .city-form {
@@ -314,21 +316,21 @@ button {
     flex: 1;
     min-width: 0;
     padding: 11px 13px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 12px;
     outline: none;
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.17);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .city-form__input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.72);
 }
 
 .city-form__input:focus {
-    border-color: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.78);
 }
 
 .city-form__submit {
@@ -336,7 +338,7 @@ button {
     border: none;
     border-radius: 12px;
     color: #34404a;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
 }
 
 .city-form__suggestions {
@@ -481,4 +483,8 @@ button {
         width: 100%;
         top: 48px;
     }
+}
+
+.background__video[data-path*="SUN"] {
+    transform: scaleX(-1) scale(1.05);
 }
